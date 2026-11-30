@@ -10,17 +10,17 @@ val,table,20_assy_0_1,20,assy,28,000028.jpg,10000000000,all loose,,yes,,,,,14.9
 val,table,24_assy_0_1,24,assy,2135,002135.jpg,11110111111,complete car,,no,,,,,13.1
 val,table,26_main_0_1,26,main,1577,001577.jpg,11101111111,"complete, maintained",,no,,,,,12.7
 val,table,24_main_0_1,24,main,510,000510.jpg,11100001110,intermediate,,no,,,,,11.4
-val,pick,26_assy_1_5,26,assy,3753,003753.jpg,error_state,error state,take_tooth_washer,,,3772.0,no,3765.0,
-val,pick,14_main_2_3,14,main,1562,001562.jpg,11110101110,intermediate,take_nut,,,1575.0,yes,,
-val,pick,20_main_0_1,20,main,269,000269.jpg,11110111110,intermediate,take_pulley,,,294.0,yes,,
-val,pick,24_main_0_1,24,main,899,000899.jpg,11101101110,intermediate,take_nut,,,914.0,yes,,
-val,pick,05_assy_2_2,05,assy,1659,001659.jpg,11110100001,intermediate,take_objects,,,1666.0,yes,,
-val,pick,24_assy_0_1,24,assy,1234,001234.jpg,11110110000,intermediate,take_round_washer,,,1246.0,no,1241.0,
-val,pick,20_assy_0_1,20,assy,875,000875.jpg,11110100000,intermediate,take_nut,,,883.0,yes,,
-val,pick,14_main_0_1,14,main,1236,001236.jpg,11101111110,intermediate,take_wheel,,,1254.0,yes,,
-val,pick,26_main_0_1,26,main,1006,001006.jpg,11101111110,intermediate,take_pulley,,,1016.0,no,1013.0,
-val,pick,05_assy_0_1,05,assy,988,000988.jpg,11110110000,intermediate,take_objects,,,1004.0,yes,,
-val,pick,26_assy_0_1,26,assy,492,000492.jpg,11100000000,intermediate,take_long_brace,,,502.0,yes,,
+val,pick,26_assy_1_5,26,assy,3753,003753.jpg,error_state,error state,take_tooth_washer,yes,,3772.0,no,3765.0,14.0
+val,pick,14_main_2_3,14,main,1562,001562.jpg,11110101110,intermediate,take_nut,yes,,1575.0,yes,,12.0
+val,pick,20_main_0_1,20,main,269,000269.jpg,11110111110,intermediate,take_pulley,no,,294.0,yes,,11.0
+val,pick,24_main_0_1,24,main,899,000899.jpg,11101101110,intermediate,take_nut,yes,,914.0,yes,,11.0
+val,pick,05_assy_2_2,05,assy,1659,001659.jpg,11110100001,intermediate,take_objects,no,,1666.0,yes,,13.6
+val,pick,24_assy_0_1,24,assy,1234,001234.jpg,11110110000,intermediate,take_round_washer,yes,,1246.0,no,1241.0,15.0
+val,pick,20_assy_0_1,20,assy,875,000875.jpg,11110100000,intermediate,take_nut,yes,,883.0,yes,,12.0
+val,pick,14_main_0_1,14,main,1236,001236.jpg,11101111110,intermediate,take_wheel,yes,,1254.0,yes,,10.0
+val,pick,26_main_0_1,26,main,1006,001006.jpg,11101111110,intermediate,take_pulley,yes,,1016.0,no,1013.0,5.0
+val,pick,05_assy_0_1,05,assy,988,000988.jpg,11110110000,intermediate,take_objects,yes,,1004.0,yes,,10.0
+val,pick,26_assy_0_1,26,assy,492,000492.jpg,11100000000,intermediate,take_long_brace,yes,,502.0,yes,,6.0
 val,mount,24_assy_2_4,24,assy,850,000850.jpg,11100000000,intermediate,fit_long_brace,,,862.0,yes,,
 val,mount,05_assy_0_1,05,assy,101,000101.jpg,10000000000,all loose,fit_short_brace,,,118.0,yes,,
 val,mount,20_assy_0_1,20,assy,2269,002269.jpg,11110111101,intermediate,fit_nut,,,2283.0,yes,,
