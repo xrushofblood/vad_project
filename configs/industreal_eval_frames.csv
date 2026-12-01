@@ -21,10 +21,10 @@ val,pick,14_main_0_1,14,main,1236,001236.jpg,11101111110,intermediate,take_wheel
 val,pick,26_main_0_1,26,main,1006,001006.jpg,11101111110,intermediate,take_pulley,yes,,1016.0,no,1013.0,5.0
 val,pick,05_assy_0_1,05,assy,988,000988.jpg,11110110000,intermediate,take_objects,yes,,1004.0,yes,,10.0
 val,pick,26_assy_0_1,26,assy,492,000492.jpg,11100000000,intermediate,take_long_brace,yes,,502.0,yes,,6.0
-val,mount,24_assy_2_4,24,assy,850,000850.jpg,11100000000,intermediate,fit_long_brace,,,862.0,yes,,
-val,mount,05_assy_0_1,05,assy,101,000101.jpg,10000000000,all loose,fit_short_brace,,,118.0,yes,,
-val,mount,20_assy_0_1,20,assy,2269,002269.jpg,11110111101,intermediate,fit_nut,,,2283.0,yes,,
-val,mount,26_assy_1_5,26,assy,3932,003932.jpg,error_state,error state,fit_acorn_nut,,,3938.0,yes,,
+val,mount,24_assy_2_4,24,assy,850,000850.jpg,11100000000,intermediate,fit_long_brace,no,,862.0,yes,,18.0
+val,mount,05_assy_0_1,05,assy,101,000101.jpg,10000000000,all loose,fit_short_brace,no,,118.0,yes,,9.5
+val,mount,20_assy_0_1,20,assy,2269,002269.jpg,11110111101,intermediate,fit_nut,yes,,2283.0,yes,,10.5
+val,mount,26_assy_1_5,26,assy,3932,003932.jpg,error_state,error state,fit_acorn_nut,yes,,3938.0,yes,,10.0
 val,mount,14_main_0_1,14,main,1154,001154.jpg,11101101110,intermediate,fit_nut,,,1164.0,yes,,
 val,mount,05_assy_2_2,05,assy,698,000698.jpg,11110100000,intermediate,plug_pin_middle,,,712.0,yes,,
 val,mount,26_assy_0_1,26,assy,391,000391.jpg,10000000000,all loose,fit_nut,,,395.0,yes,,
