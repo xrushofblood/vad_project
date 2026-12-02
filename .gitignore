@@ -20,6 +20,9 @@ data/industreal/eval_frames/val/*
 data/industreal/eval_frames/test/*
 !data/industreal/eval_frames/val/*.json
 !data/industreal/eval_frames/test/*.json
+!data/industreal/support_frames/
+data/industreal/support_frames/*
+!data/industreal/support_frames/*.json
 models/
 logs/
 outputs/
