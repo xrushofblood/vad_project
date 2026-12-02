@@ -25,11 +25,11 @@ val,mount,24_assy_2_4,24,assy,850,000850.jpg,11100000000,intermediate,fit_long_b
 val,mount,05_assy_0_1,05,assy,101,000101.jpg,10000000000,all loose,fit_short_brace,no,,118.0,yes,,9.5
 val,mount,20_assy_0_1,20,assy,2269,002269.jpg,11110111101,intermediate,fit_nut,yes,,2283.0,yes,,10.5
 val,mount,26_assy_1_5,26,assy,3932,003932.jpg,error_state,error state,fit_acorn_nut,yes,,3938.0,yes,,10.0
-val,mount,14_main_0_1,14,main,1154,001154.jpg,11101101110,intermediate,fit_nut,,,1164.0,yes,,
-val,mount,05_assy_2_2,05,assy,698,000698.jpg,11110100000,intermediate,plug_pin_middle,,,712.0,yes,,
-val,mount,26_assy_0_1,26,assy,391,000391.jpg,10000000000,all loose,fit_nut,,,395.0,yes,,
-val,mount,24_assy_0_1,24,assy,658,000658.jpg,11100000000,intermediate,fit_nut,,,671.0,yes,,
-val,mount,20_assy_3_6,20,assy,2764,002764.jpg,11110111101,intermediate,fit_nut,,,2787.0,yes,,
+val,mount,14_main_0_1,14,main,1154,001154.jpg,11101101110,intermediate,fit_nut,no,,1164.0,yes,,10.0
+val,mount,05_assy_2_2,05,assy,698,000698.jpg,11110100000,intermediate,plug_pin_middle,no,,712.0,yes,,10.0
+val,mount,26_assy_0_1,26,assy,391,000391.jpg,10000000000,all loose,fit_nut,yes,,395.0,yes,,10.5
+val,mount,24_assy_0_1,24,assy,658,000658.jpg,11100000000,intermediate,fit_nut,yes,,671.0,yes,,8.5
+val,mount,20_assy_3_6,20,assy,2764,002764.jpg,11110111101,intermediate,fit_nut,yes,,2787.0,yes,,8.0
 val,mount,14_assy_0_1,14,assy,1109,001109.jpg,11110100000,intermediate,fit_tooth_washer,,,1146.0,yes,,
 val,mount,05_main_0_1,05,main,783,000783.jpg,11100001110,intermediate,fit_nut,,,801.0,yes,,
 test,table,19_assy_3_5,19,assy,16,000016.jpg,10000000000,all loose,,,,,,,
