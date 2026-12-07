@@ -90,3 +90,15 @@ def patch_label_grid(pixel_map, patch_size, min_coverage, ignore_id):
     is_class = (majority != 0) & (majority != ignore_id) & (majority_fraction >= min_coverage)
     labels[is_class] = majority[is_class]
     return labels, fractions
+
+
+
+def confusion_matrix(gt_labels, pred_labels, n_classes, ignore_id):
+    """
+    Same as metrics.confusion_matrix, with the number of classes and the ignore id as parameters.
+    (n_classes, n_classes) patch counts of one frame: rows = ground truth, columns = prediction.
+    Ignored ground-truth patches (ignore_id) are skipped.
+    """
+    valid = gt_labels != ignore_id
+    codes = n_classes * gt_labels[valid] + pred_labels[valid]
+    return np.bincount(codes, minlength=n_classes ** 2).reshape(n_classes, n_classes)
