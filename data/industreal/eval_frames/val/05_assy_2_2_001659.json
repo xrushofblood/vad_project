@@ -4632,7 +4632,7 @@
           459.50018310546875
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -4882,7 +4882,7 @@
           524.6954618256636
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -5052,7 +5052,7 @@
           493.50018310546875
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -5592,7 +5592,7 @@
           435.38975073943743
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},

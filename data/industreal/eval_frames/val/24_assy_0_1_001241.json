@@ -8304,7 +8304,7 @@
           588.5001831054688
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -8704,7 +8704,7 @@
           676.1952312165131
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},

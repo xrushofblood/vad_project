@@ -9116,7 +9116,7 @@
           669.9998168945312
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -9206,7 +9206,7 @@
           716.9998168945312
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -9240,7 +9240,7 @@
           720.0
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -9328,7 +9328,7 @@
           719.8635098363002
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},

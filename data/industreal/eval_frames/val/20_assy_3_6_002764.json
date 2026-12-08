@@ -7848,7 +7848,7 @@
           647.9101951045541
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -7882,7 +7882,7 @@
           672.0698589701003
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -7964,7 +7964,7 @@
           631.8037525275233
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -8034,7 +8034,7 @@
           633.0001831054688
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -8160,7 +8160,7 @@
           681.0001831054688
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -8222,7 +8222,7 @@
           715.0001831054688
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -8291,32 +8291,6 @@
         ],
         [
           337.7145389035878,
-          720.0
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "shape_type": "polygon",
-      "flags": {},
-      "mask": null
-    },
-    {
-      "label": "pin_middle",
-      "points": [
-        [
-          248.0293961113701,
-          719.6889065891479
-        ],
-        [
-          260.63443812817684,
-          703.2323239560947
-        ],
-        [
-          277.79130087327485,
-          719.6889065891479
-        ],
-        [
-          265.0364710283401,
           720.0
         ]
       ],
@@ -8962,7 +8936,7 @@
           720.0
         ]
       ],
-      "group_id": null,
+      "group_id": 3,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -8988,7 +8962,7 @@
           702.5320438440499
         ]
       ],
-      "group_id": null,
+      "group_id": 3,
       "description": "",
       "shape_type": "polygon",
       "flags": {},

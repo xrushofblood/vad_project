@@ -4576,7 +4576,7 @@
           388.99981689453125
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -4686,7 +4686,7 @@
           359.50018310546875
         ]
       ],
-      "group_id": null,
+      "group_id": 1,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -4941,7 +4941,7 @@
       "mask": null
     },
     {
-      "label": "screw_pin",
+      "label": "pin_short",
       "points": [
         [
           725.4596372578409,
@@ -5676,7 +5676,7 @@
           485.9945715014184
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -5862,7 +5862,7 @@
           380.6349746163978
         ]
       ],
-      "group_id": null,
+      "group_id": 2,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -6764,7 +6764,7 @@
           238.5001678466797
         ]
       ],
-      "group_id": null,
+      "group_id": 3,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -6842,7 +6842,7 @@
           130.52045331543587
         ]
       ],
-      "group_id": null,
+      "group_id": 3,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
