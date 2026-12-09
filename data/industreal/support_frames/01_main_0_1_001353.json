@@ -2538,7 +2538,7 @@
           400.50018310546875
         ]
       ],
-      "group_id": 1,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -2632,7 +2632,7 @@
           334.10285170078043
         ]
       ],
-      "group_id": 1,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -3040,7 +3040,7 @@
           230.76279881473394
         ]
       ],
-      "group_id": 2,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -3106,7 +3106,7 @@
           222.52750469708687
         ]
       ],
-      "group_id": 2,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -3200,7 +3200,7 @@
           301.6124720173483
         ]
       ],
-      "group_id": 2,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -3250,7 +3250,7 @@
           270.63207986048553
         ]
       ],
-      "group_id": 2,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -3556,7 +3556,7 @@
           311.17972793776687
         ]
       ],
-      "group_id": 3,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -3674,7 +3674,7 @@
           303.49981689453125
         ]
       ],
-      "group_id": 3,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -3748,7 +3748,7 @@
           265.338091363476
         ]
       ],
-      "group_id": 5,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
@@ -6394,7 +6394,7 @@
           336.4414841787986
         ]
       ],
-      "group_id": 5,
+      "group_id": null,
       "description": "",
       "shape_type": "polygon",
       "flags": {},
