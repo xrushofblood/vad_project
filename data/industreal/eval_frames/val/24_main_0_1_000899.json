@@ -1611,7 +1611,7 @@
         ]
       ],
       "group_id": null,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null
@@ -6069,7 +6069,7 @@
       "mask": null
     },
     {
-      "label": "nut",
+      "label": "tooth_washer",
       "points": [
         [
           634.9998168945312,

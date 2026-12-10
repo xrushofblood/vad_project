@@ -387,7 +387,7 @@
         ]
       ],
       "group_id": 1,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null
@@ -921,7 +921,7 @@
         ]
       ],
       "group_id": 1,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null

@@ -2759,7 +2759,7 @@
       "mask": null
     },
     {
-      "label": "tooth_washer",
+      "label": "nut",
       "points": [
         [
           632.0,
@@ -2911,7 +2911,7 @@
         ]
       ],
       "group_id": null,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null

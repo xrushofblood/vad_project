@@ -7757,7 +7757,7 @@
         ]
       ],
       "group_id": null,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null
@@ -7879,7 +7879,7 @@
         ]
       ],
       "group_id": null,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null

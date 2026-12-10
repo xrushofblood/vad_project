@@ -5293,7 +5293,7 @@
       "mask": null
     },
     {
-      "label": "pin_unsure",
+      "label": "pin_long",
       "points": [
         [
           716.9998168945312,
@@ -5661,13 +5661,13 @@
         ]
       ],
       "group_id": null,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null
     },
     {
-      "label": "pin_unsure",
+      "label": "pin_middle",
       "points": [
         [
           947.0,
@@ -5853,7 +5853,7 @@
       "mask": null
     },
     {
-      "label": "pin_unsure",
+      "label": "pin_short",
       "points": [
         [
           869.3673020839279,
@@ -6097,7 +6097,7 @@
         ]
       ],
       "group_id": null,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null
@@ -6175,7 +6175,7 @@
         ]
       ],
       "group_id": null,
-      "description": "",
+      "description": "action",
       "shape_type": "polygon",
       "flags": {},
       "mask": null
