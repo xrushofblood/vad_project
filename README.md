@@ -7,8 +7,8 @@ The goal is to monitor an assembly procedure recorded with an XR headset (egocen
 
 | Phase | Task | Status |
 |---|---|---|
-| 1. Perception | Recognize the pieces in each frame | Done. V2 with a support set of 10 frames (A) and margin 0. Test on `assembly_1`, run once: mIoU over 10 pieces 0.765 (95% interval 0.719-0.796), against 0.779 in validation. A support set grown by condensation (G) was studied and not adopted |
-| 2. State tracking | Track the state of each piece (on the table, in hand, mounted) and the order of picks and mounts; its output is what the LLM reads | Paused (`v2.0-tracking-paused`): the Phase 1 pipeline is tested on IndustReal first |
+| 1. Perception | Recognize the pieces in each frame | Done. V2 with a support set of 10 frames (A) and margin 0. Test on `assembly_1`, run once: mIoU over 10 pieces 0.765 (95% interval 0.719-0.796), against 0.779 in validation. A support set grown by condensation (G) was studied and not adopted. On IndustReal (test, run once, 21 recordings): mIoU over 15 types 0.510 (95% interval 0.482-0.536) with 12 support and 33 validation frames, 0.487 with the 12 support frames alone |
+| 2. State tracking | Track the state of each piece (on the table, in hand, mounted) and the order of picks and mounts; its output is what the LLM reads | Paused on Mr Potato Head (`v2.0-tracking-paused`); continues on IndustReal, after a study of the comparison with the literature |
 | 3. Reasoning | Check picks and mounts against the assembly rules (a dependency graph, `configs/dependency_graph.json`, still to be built) with an LLM (Bonsai-27B): a wrong pick can be flagged before the mistake is made, a wrong mount when it happens | Planned |
 
 ### Phase 1 — Perception
@@ -49,10 +49,13 @@ vad-project/
 ├── configs/
 │   ├── dependency_graph.json       # Assembly rules for the reasoning phase
 │   ├── assembly_2_events.json      # Event log of assembly_2 (touch, pick, insert, mount, hands off), annotated on the raw video
-│   └── assembly_1_events.json      # Event log of assembly_1 (test), same fields; first_seen when a piece is picked outside the frame
+│   ├── assembly_1_events.json      # Event log of assembly_1 (test), same fields; first_seen when a piece is picked outside the frame
+│   ├── industreal_labels.txt       # Class list of IndustReal (labelme labels)
+│   ├── industreal_support_frames.csv  # Support frames of IndustReal
+│   └── industreal_eval_frames.csv  # Validation and test frames of IndustReal, with the visibility check
 ├── data/                           # Not tracked, except the labelme annotations (.json) in extracted_frames/
 │   ├── raw_videos/                 # Videos recorded with the headset; phone recordings in iphone_scene/
-│   └── extracted_frames/           # Extracted frames (.jpg) and labelme annotations (.json)
+│   ├── extracted_frames/           # Extracted frames (.jpg) and labelme annotations (.json)
 │   └── annotation_versions/
 │       └── margin_study/           # Annotations as used by the margin study (caos_f0211), for the regression check
 ├── models/                         # Not tracked
@@ -72,6 +75,13 @@ vad-project/
 │   │   ├── scratch_fine_details.ipynb            # Exploratory: larger input and second look on the arms and the mouth
 │   │   ├── scratch_working_distance.ipynb        # Exploratory: examples at working distance; the two mouth frames
 │   │   └── scratch_iphone_scene.ipynb            # Exploratory: new scene and camera (phone)
+│   ├── industreal/                               # IndustReal (Schoonbeek et al. 2024)
+│   │   ├── industreal_data.ipynb                 # Data, frame lists and annotation rules
+│   │   ├── industreal_perception.ipynb           # Phase 1 perception on IndustReal: support set, measure per object, regions
+│   │   ├── industreal_test.ipynb                 # Test on 33 frames of 21 recordings, run once; conclusions (Section 11)
+│   │   ├── scratch_industreal_classes.ipynb      # Exploratory: which parts frozen C-RADIO tells apart
+│   │   ├── scratch_industreal_video.ipynb        # Exploratory: perception on one validation video
+│   │   └── scratch_industreal_test_dry_run.ipynb # Synthetic run to try Sections 8-10 of the test before the run
 │   └── _archive/                                 # Not tracked
 ├── outputs/                                  # Not tracked: prototypes, similarities, figures, videos
 │   ├── phase_1_perception/
@@ -88,6 +98,7 @@ vad-project/
 │   ├── perception/                           # Shared code, imported by every Phase 1 notebook
 │   │   ├── __init__.py
 │   │   ├── classes.py                        # Class list, indices and colors
+│   │   ├── class_set.py                      # Class list read from a labels file (IndustReal)
 │   │   ├── features.py                       # C-RADIOv4 feature extraction (optional input resolution)
 │   │   ├── labels.py                         # labelme polygons -> patch labels
 │   │   ├── prototypes.py                     # Prototypes (mean, per aspect, per patch), background margin, CPU and GPU similarities, saving of the V2 prototypes similarities
@@ -154,6 +165,11 @@ Every notebook is run with Restart & Run All, reads data from `data/` and the mo
 - `scratch_working_distance.ipynb`: exploratory test outside any study, examples at working distance added to the support set, and the support set without the two mouth frames.
 - `scratch_iphone_scene.ipynb`: exploratory test outside any study, V2 on phone clips of a new scene (central square of the frame, resized to 1024).
 - `phase_1_support_set_hart.ipynb`: Hart and Gates on `assembly_2` (Sections 5-6), decision on `assembly_1` with a rule fixed beforehand (Section 7), descriptions and the video of `assembly_1` with A and G (Section 8, about 25 minutes), blind comparison of A, G and H on a phone recording (Section 9: the video takes about 30 minutes, the assignment of the panels is drawn once and the reveal in Section 9.4 is run only after the scoring sheet is filled), conclusions (Section 10).
+- `industreal_data.ipynb`: prepares IndustReal (RGB images and annotations), the frame lists in `configs/` and the rules for the annotation.
+- `industreal_perception.ipynb`: the Phase 1 perception on IndustReal, measured on the 33 validation frames: support set study, measure per object, regions of each type.
+- `industreal_test.ipynb`: the test on IndustReal, run once (Section 7); Sections 8 to 11 read `outputs/industreal_test/test_run.npz` and do not classify again. `DRY_RUN` in cell 2.2 stays `False`.
+- `scratch_industreal_test_dry_run.ipynb`: writes a synthetic run, `outputs/industreal_test/dry_run.npz`, used only to try Sections 8 to 10 of the test before the run.
+- `scratch_industreal_classes.ipynb`, `scratch_industreal_video.ipynb`: exploratory, which parts frozen C-RADIO tells apart, and the perception on one validation video.
 
 `src/utils/continuous_analysis.py` can also be run on its own on saved labels (see its docstring). Its windows and thresholds are provisional.
 
@@ -172,12 +188,14 @@ Every notebook is run with Restart & Run All, reads data from `data/` and the mo
 - `v1.10-test`: test on `assembly_1`, run once (mIoU 0.765, 95% interval 0.719-0.796); event log of `assembly_1`; labelme annotations tracked by git; video of `assembly_1` frame by frame; conclusions of Phase 1.
 - `v1.11-support-set-hart`: support set by condensation (Hart, Gates) studied on `assembly_2`, judged on `assembly_1` and blind on a phone recording; A kept, G saved as a candidate. Exploration of a new scene with a phone. No change to `src/perception/`.
 - `v2.0-tracking-paused` (branch `phase-2-state-tracking`, not merged): Phase 2 started on `assembly_2` in `notebooks/phase_2/phase_2_state_tracking.ipynb`. Regions and movement between frames measured, one track per part from the dependency graph, lost tracks found again, head motion compensated (errors on the 32 annotated frames: 107, then 52, then 39). Paused on 18 November 2026 to test the Phase 1 pipeline on IndustReal first.
+- `v2.1-industreal-perception`: IndustReal prepared (`industreal_data`), Phase 1 perception measured on 33 validation frames with a support set of 12 frames (`industreal_perception`: support set study, measure per object, regions of each type), plan of the test written before the test frames were annotated.
+- `v2.2-industreal-test`: test on IndustReal, run once (`industreal_test`): mIoU over 15 types 0.510 (0.482-0.536) with 12 support and 33 validation frames, 0.487 (0.458-0.517) with the 12 support frames, 0.492 in validation; the support set study and the regions of each type confirmed; conclusions for the thesis and for Phase 2 (Section 11).
 
 ## Next steps
 
 Order decided on 18 November 2026: IndustReal first, then Mr Potato Head, then the company dataset.
 
-- IndustReal (Schoonbeek et al. 2024, RGB only, about 5 GB): test the Phase 1 pipeline, with C-RADIO frozen and a support set chosen for its parts. If perception holds, the tracking of Phase 2 is tried on it as it stands.
+- IndustReal: perception closed (`v2.2-industreal-test`). Phase 2 continues on IndustReal, with the support set of 12 support and 33 validation frames, after a study of the comparison with the literature (decided on 15 December 2026).
 - Mr Potato Head: Phase 2 resumes from `v2.0-tracking-paused`, with the state of the parts and the events, and the thresholds chosen with the events.
 - Company dataset: permissions are expected in about two weeks, and building it takes one to one and a half months, so it comes last. IndustReal also serves to plan how to build it and how to record new Mr Potato Head videos comparable to it.
 
