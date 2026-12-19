@@ -1,0 +1,23 @@
+{
+  "source": "Kit: Schoonbeek et al. 2024, Fig. 1. Components, indexes and expected steps: overview_of_states.pdf and procedure_info.json. Parts per component: Fig. 1, overview_of_states.pdf and the action labels of 06_assy_0_1, 02_assy_0_1 and 25_main_0_1. requires, requires_one_of, installed_with and exclusive: components present together in all 22 correct states of overview_of_states.pdf (our method); they describe the correct executions of the dataset, not the physical joints.",
+  "kit": {"nut": 5, "tooth_washer": 5, "round_washer": 5, "wheel": 4, "short_brace": 4, "pin_short": 3, "long_brace": 2,
+          "wing": 1, "acorn_nut": 1, "pulley": 1, "base": 1, "front_bracket": 1, "pin_long": 1, "pin_middle": 1, "screw_pin": 1},
+  "components": {
+    "base":                   {"index": 0,  "parts": {"base": 1}, "requires": []},
+    "front chassis":          {"index": 1,  "parts": {"short_brace": 2}, "requires": ["base"], "installed_with": ["front chassis pin"]},
+    "front chassis pin":      {"index": 2,  "parts": {"pin_short": 1, "tooth_washer": 1, "nut": 1}, "requires": ["base"], "installed_with": ["front chassis"]},
+    "rear chassis":           {"index": 3,  "parts": {"long_brace": 2}, "requires": ["base"]},
+    "short rear chassis":     {"index": 4,  "parts": {"short_brace": 2}, "requires": ["base", "front chassis", "front chassis pin", "front bracket", "front bracket screw", "front wheel assy"]},
+    "front rear chassis pin": {"index": 5,  "parts": {"pin_short": 1, "tooth_washer": 1, "nut": 1}, "requires": ["base"], "requires_one_of": [["rear chassis", "short rear chassis"]]},
+    "rear rear chassis pin":  {"index": 6,  "parts": {"pin_short": 1, "tooth_washer": 1, "nut": 1}, "requires": ["base"], "requires_one_of": [["rear chassis", "short rear chassis"]]},
+    "front bracket":          {"index": 7,  "parts": {"front_bracket": 1}, "requires": ["base", "front chassis", "front chassis pin"], "installed_with": ["front bracket screw"]},
+    "front bracket screw":    {"index": 8,  "parts": {"screw_pin": 1, "round_washer": 1, "acorn_nut": 1}, "requires": ["base", "front chassis", "front chassis pin"], "installed_with": ["front bracket"]},
+    "front wheel assy":       {"index": 9,  "parts": {"wing": 1, "pin_long": 1, "wheel": 2, "round_washer": 2, "tooth_washer": 1, "nut": 1}, "requires": ["base", "front chassis", "front chassis pin", "front bracket", "front bracket screw"]},
+    "rear wheel assy":        {"index": 10, "parts": {"pin_middle": 1, "pulley": 1, "wheel": 2, "round_washer": 2, "tooth_washer": 1, "nut": 1}, "requires": ["base", "front chassis", "front chassis pin"], "requires_one_of": [["rear chassis", "short rear chassis"]]}
+  },
+  "exclusive": [["rear chassis", "short rear chassis"]],
+  "tasks": {
+    "assy": {"initial_state": "10000000000", "final_state": "11110111111", "expected_steps": [3, 6, 9, 15, 18, 21, 24, 27, 30]},
+    "main": {"initial_state": "11110111111", "final_state": "11101111111", "expected_steps": [11, 12, 15, 17, 18, 20, 30, 32]}
+  }
+}
