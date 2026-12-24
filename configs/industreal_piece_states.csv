@@ -1512,9 +1512,9 @@ frame,number,type,proposed,state,split
 05_assy_0_1_000101,13,pin_short,loose,loose,val
 05_assy_0_1_000101,14,pin_short,loose,loose,val
 05_assy_0_1_000101,15,pin_short,loose,loose,val
-05_assy_0_1_000101,16,front_bracket,loose,mounted,val
+05_assy_0_1_000101,16,base,mounted,mounted,val
 05_assy_0_1_000101,17,short_brace,action,action,val
-05_assy_0_1_000101,18,short_brace,loose,loose,val
+05_assy_0_1_000101,18,short_brace,mounted,loose,val
 05_assy_0_1_000101,19,wheel,loose,loose,val
 05_assy_0_1_000101,20,wheel,loose,loose,val
 05_assy_0_1_000101,21,wheel,loose,loose,val
