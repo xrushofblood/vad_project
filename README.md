@@ -7,7 +7,7 @@ The goal is to monitor an assembly procedure recorded with an XR headset (egocen
 
 | Phase | Task | Status |
 |---|---|---|
-| 1. Perception | Recognize the pieces in each frame | Done. V2 with a support set of 10 frames (A) and margin 0. Test on `assembly_1`, run once: mIoU over 10 pieces 0.765 (95% interval 0.719-0.796), against 0.779 in validation. A support set grown by condensation (G) was studied and not adopted. On IndustReal (test, run once, 21 recordings): mIoU over 15 types 0.510 (95% interval 0.482-0.536) with 12 support and 33 validation frames (S45), 0.487 with the 12 support frames alone (S12) |
+| 1. Perception | Recognize the pieces in each frame | Done. V2 with a support set of 10 frames (A) and margin 0. Test on `assembly_1`, run once: mIoU over 10 pieces 0.765 (95% interval 0.719-0.796), against 0.779 in validation. A support set grown by condensation (G) was studied and not adopted. On IndustReal (test on 21 recordings, run a second time after one validation label was corrected): mIoU over 15 types 0.511 (95% interval 0.483-0.537) with 12 support and 33 validation frames (S45), 0.487 with the 12 support frames alone (S12) |
 | 2. State tracking | Track the state of each piece (on the table, in hand, mounted) and the order of picks and mounts; its output is what the LLM reads | Paused on Mr Potato Head (`v2.0-tracking-paused`); continues on IndustReal, after a study of the comparison with the literature |
 | 3. Reasoning | Check picks and mounts against the assembly rules (a dependency graph, `configs/dependency_graph.json`, still to be built) with an LLM (Bonsai-27B): a wrong pick can be flagged before the mistake is made, a wrong mount when it happens | Planned |
 
@@ -78,7 +78,7 @@ vad-project/
 │   ├── industreal/                               # IndustReal (Schoonbeek et al. 2024)
 │   │   ├── industreal_data.ipynb                 # Data, frame lists and annotation rules
 │   │   ├── industreal_perception.ipynb           # Phase 1 perception on IndustReal: support set, measure per object, regions
-│   │   ├── industreal_test.ipynb                 # Test on 33 frames of 21 recordings, run once; conclusions (Section 11)
+│   │   ├── industreal_test.ipynb                 # Test on 33 frames of 21 recordings; conclusions (Section 11)
 │   │   ├── scratch_industreal_classes.ipynb      # Exploratory: which parts frozen C-RADIO tells apart
 │   │   ├── scratch_industreal_video.ipynb        # Exploratory: perception on one validation video
 │   │   └── scratch_industreal_test_dry_run.ipynb # Synthetic run to try Sections 8-10 of the test before the run
@@ -167,7 +167,7 @@ Every notebook is run with Restart & Run All, reads data from `data/` and the mo
 - `phase_1_support_set_hart.ipynb`: Hart and Gates on `assembly_2` (Sections 5-6), decision on `assembly_1` with a rule fixed beforehand (Section 7), descriptions and the video of `assembly_1` with A and G (Section 8, about 25 minutes), blind comparison of A, G and H on a phone recording (Section 9: the video takes about 30 minutes, the assignment of the panels is drawn once and the reveal in Section 9.4 is run only after the scoring sheet is filled), conclusions (Section 10).
 - `industreal_data.ipynb`: prepares IndustReal (RGB images and annotations), the frame lists in `configs/` and the rules for the annotation.
 - `industreal_perception.ipynb`: the Phase 1 perception on IndustReal, measured on the 33 validation frames: support set study, measure per object, regions of each type.
-- `industreal_test.ipynb`: the test on IndustReal, run once (Section 7); Sections 8 to 11 read `outputs/industreal_test/test_run.npz` and do not classify again. `DRY_RUN` in cell 2.2 stays `False`. The two support sets are S12 (the 12 support frames) and S45 (S12 plus the 33 validation frames). Until 24 December 2026, and in the tags up to `v2.2-industreal-test`, they were called C and A.
+- `industreal_test.ipynb`: the test on IndustReal (Section 7), run a second time on 24 December 2026 after one validation label was corrected (Section 11.1); Sections 8 to 11 read `outputs/industreal_test/test_run.npz` and do not classify again. `DRY_RUN` in cell 2.2 stays `False`. The two support sets are S12 (the 12 support frames) and S45 (S12 plus the 33 validation frames). Until 24 December 2026, and in the tags up to `v2.2-industreal-test`, they were called C and A.
 - `scratch_industreal_test_dry_run.ipynb`: writes a synthetic run, `outputs/industreal_test/dry_run.npz`, used only to try Sections 8 to 10 of the test before the run.
 - `scratch_industreal_classes.ipynb`, `scratch_industreal_video.ipynb`: exploratory, which parts frozen C-RADIO tells apart, and the perception on one validation video.
 
