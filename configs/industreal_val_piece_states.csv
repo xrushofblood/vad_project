@@ -924,9 +924,9 @@ frame,number,type,proposed,state
 05_assy_0_1_000101,13,pin_short,loose,loose
 05_assy_0_1_000101,14,pin_short,loose,loose
 05_assy_0_1_000101,15,pin_short,loose,loose
-05_assy_0_1_000101,16,front_bracket,loose,mounted
+05_assy_0_1_000101,16,base,mounted,mounted
 05_assy_0_1_000101,17,short_brace,action,action
-05_assy_0_1_000101,18,short_brace,loose,loose
+05_assy_0_1_000101,18,short_brace,mounted,loose
 05_assy_0_1_000101,19,wheel,loose,loose
 05_assy_0_1_000101,20,wheel,loose,loose
 05_assy_0_1_000101,21,wheel,loose,loose
