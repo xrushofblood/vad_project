@@ -16,6 +16,25 @@
     "rear wheel assy":        {"index": 10, "parts": {"pin_middle": 1, "pulley": 1, "wheel": 2, "round_washer": 2, "tooth_washer": 1, "nut": 1}, "requires": ["base", "front chassis", "front chassis pin"], "requires_one_of": [["rear chassis", "short rear chassis"]]}
   },
   "exclusive": [["rear chassis", "short rear chassis"]],
+  "tracking": {
+    "source": "What the state tracking needs to know of this assembly. parent: the component it is mounted on (one of them, if more), from overview_of_states.pdf and the contacts of the annotated frames (industreal_state_tracking, 10.2). seen_by: the piece it is recognised by. held_by: the pins that show that it is mounted, when its piece looks the same before and after (industreal_state_tracking, 10.6). read_as_one: pieces mounted together and often confused (Observation 6). seen_as_one: components not told apart in the images. countable: pieces whose copies can be counted when mounted (industreal_state_tracking, 10.10). The choices are ours.",
+    "read_as_one": [["nut", "tooth_washer"]],
+    "seen_as_one": {"rear chassis pins": ["front rear chassis pin", "rear rear chassis pin"]},
+    "countable": ["wheel", "nut"],
+    "components": {
+      "base":                   {"parent": [], "seen_by": ["base"]},
+      "front chassis":          {"parent": ["base"], "seen_by": ["short_brace"], "held_by": ["front chassis pin"]},
+      "front chassis pin":      {"parent": ["front chassis"], "seen_by": ["nut"]},
+      "rear chassis":           {"parent": ["base"], "seen_by": ["long_brace"], "held_by": ["front rear chassis pin", "rear rear chassis pin"]},
+      "short rear chassis":     {"parent": ["base"], "seen_by": ["short_brace"], "held_by": ["front rear chassis pin", "rear rear chassis pin"]},
+      "front rear chassis pin": {"parent": ["rear chassis", "short rear chassis"], "seen_by": ["nut"]},
+      "rear rear chassis pin":  {"parent": ["rear chassis", "short rear chassis"], "seen_by": ["nut"]},
+      "front bracket":          {"parent": ["front chassis"], "seen_by": ["front_bracket"]},
+      "front bracket screw":    {"parent": ["front bracket"], "seen_by": ["acorn_nut"]},
+      "front wheel assy":       {"parent": ["front bracket"], "seen_by": ["wing"]},
+      "rear wheel assy":        {"parent": ["rear chassis", "short rear chassis"], "seen_by": ["pulley"]}
+    }
+  },
   "tasks": {
     "assy": {"initial_state": "10000000000", "final_state": "11110111111", "expected_steps": [3, 6, 9, 15, 18, 21, 24, 27, 30]},
     "main": {"initial_state": "11110111111", "final_state": "11101111111", "expected_steps": [11, 12, 15, 17, 18, 20, 30, 32]}
