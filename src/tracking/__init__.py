@@ -1,0 +1,1 @@
+"""State tracking and verdict of an assembly, from the patches read by src/perception. What belongs to one assembly is in its graph."""
